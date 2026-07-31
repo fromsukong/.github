@@ -1,0 +1,65 @@
+name: Task
+description: Create a product task (mirrors product/task/active/TASK-XXX.md)
+title: "TASK-XXX: "
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repo follows the products-md convention. Every task lives in `product/task/active/TASK-XXX-<slug>.md` and is mirrored as a GitHub issue.
+  - type: input
+    id: task_id
+    attributes:
+      label: Task ID
+      description: Next number in this repo (active + archive), e.g. TASK-002
+      placeholder: "TASK-002"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+        - Critical
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: Product
+      description: Belonging product, e.g. ously, project-management
+      placeholder: project-management
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context & Goal
+      description: Why is this task needed? What does success look like?
+      placeholder: Brief explanation of what needs to be done and why.
+    validations:
+      required: true
+  - type: textarea
+    id: action_items
+    attributes:
+      label: Action Items
+      description: Ordered checklist of implementation steps
+      value: |
+        - [ ] Step 1
+        - [ ] Step 2
+        - [ ] Step 3
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: How to verify the task is complete
+      value: |
+        - [ ] Criterion 1
+        - [ ] Criterion 2
+    validations:
+      required: true
